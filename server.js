@@ -96,10 +96,52 @@ app.put('/aluno/:id', (req, res) =>{
     res.status(200).json(alunos[indice]);
 });
 
+
+
+// PATCH - Atualizar parcialmente um aluno
+app.patch("/aluno/:id", (req, res) => {
+
+    const id = Number(req.params.id);
+
+    // Localizar aluno pelo ID
+    const indice = alunos.findIndex(a => a.id === id);
+
+    // Verificar se o aluno existe
+    if (indice === -1) {
+        return res.status(404).json({
+            mensagem: "Aluno não encontrado"
+        });
+    }
+
+    // Receber os dados enviados no body
+    const { nome, email, turma } = req.body;
+
+    // Atualizar somente os campos enviados
+    if (nome !== undefined) {
+        alunos[indice].nome = nome;
+    }
+
+    if (email !== undefined) {
+        alunos[indice].email = email;
+    }
+
+    if (turma !== undefined) {
+        alunos[indice].turma = turma;
+    }
+
+    // Retornar aluno atualizado
+    res.status(200).json({
+        mensagem: "Aluno atualizado com sucesso!",
+        aluno: alunos[indice]
+    });
+
+});
+
+
 //DELETE - Excluir aluno - desafio montar estrutura
 
 app.delete("/aluno/:id", (req, res) => {
-    const id = Number(req.parame.id);
+    const id = Number(req.params.id);
 
     const existe = alunos.some(a =>a.id === id);
 
